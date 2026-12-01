@@ -1,0 +1,182 @@
+---
+import { Image } from 'astro:assets';
+import { clinicAssets } from '../data/assets';
+import { siteConfig } from '../data/site';
+---
+
+<div
+  class="preloader"
+  id="site-preloader"
+  role="status"
+  aria-live="polite"
+  aria-label={`Loading ${siteConfig.clinicName}`}
+  data-preloader
+>
+  <div class="preloader-inner">
+    <div class="preloader-badge neu">
+      <Image
+        src={clinicAssets.logoDark}
+        alt={siteConfig.clinicName}
+        width={180}
+        height={120}
+        format="webp"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="preloader-logo"
+      />
+    </div>
+    <div class="preloader-track inset-sm" aria-hidden="true">
+      <span class="preloader-bar"></span>
+    </div>
+  </div>
+</div>
+
+<noscript>
+  <style>
+    #site-preloader {
+      display: none !important;
+    }
+  </style>
+</noscript>
+
+<style>
+  .preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    background-color: var(--bg);
+    transition:
+      opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .preloader.is-done {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    pointer-events: none;
+  }
+
+  .preloader-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .preloader-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.6rem 2.25rem;
+    border-radius: 34px;
+    animation: preloader-breathe 2.2s ease-in-out infinite;
+  }
+
+  .preloader-logo {
+    width: clamp(130px, 24vw, 175px);
+    height: auto;
+  }
+
+  .preloader-track {
+    width: 148px;
+    height: 5px;
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    padding: 1px;
+  }
+
+  .preloader-bar {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(90deg, #C9A96A 0%, #B08D4F 50%, #D2B47A 100%);
+    transform-origin: left center;
+    transform: scaleX(0.15);
+    animation: preloader-progress 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes preloader-breathe {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.02);
+    }
+  }
+
+  @keyframes preloader-progress {
+    0% {
+      transform: scaleX(0.12);
+    }
+    60% {
+      transform: scaleX(0.78);
+    }
+    100% {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .preloader {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const preloader = document.querySelector<HTMLElement>('[data-preloader]');
+
+  if (preloader) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      preloader.remove();
+      window.__glowPreloaderDone = true;
+      window.dispatchEvent(new CustomEvent('glow:preloader-done'));
+    } else {
+      let dismissed = false;
+      const startTime = performance.now();
+      const MIN_DISPLAY_MS = 550;
+      const MAX_WAIT_MS = 1800;
+
+      const dismiss = () => {
+        if (dismissed) return;
+        dismissed = true;
+        const elapsed = performance.now() - startTime;
+        const wait = Math.max(0, MIN_DISPLAY_MS - elapsed);
+
+        window.setTimeout(() => {
+          preloader.classList.add('is-done');
+          window.__glowPreloaderDone = true;
+          window.dispatchEvent(new CustomEvent('glow:preloader-done'));
+
+          window.setTimeout(() => {
+            preloader.remove();
+          }, 600);
+        }, wait);
+      };
+
+      if (document.readyState === 'complete') {
+        dismiss();
+      } else {
+        window.addEventListener('load', dismiss, { once: true });
+      }
+
+      document.fonts?.ready.then(() => {
+        if (document.readyState !== 'loading') {
+          dismiss();
+        }
+      });
+
+      // Safety fallback so slow assets never block the screen
+      window.setTimeout(dismiss, MAX_WAIT_MS);
+    }
+  }
+</script>

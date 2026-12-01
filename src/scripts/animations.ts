@@ -87,10 +87,18 @@ export function initAnimations(): void {
   }
 
   activeContext = gsap.context(() => {
-    // 1. Hero Entrance (runs immediately on page load)
+    // 1. Hero Entrance (waits for preloader lift if present so user sees the reveal)
     const heroScope = document.querySelector<HTMLElement>('[data-hero-section]');
     if (heroScope) {
-      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      const heroTl = gsap.timeline({
+        paused: !window.__glowPreloaderDone && !!document.querySelector('[data-preloader]'),
+        defaults: { ease: 'power3.out' },
+      });
+
+      if (heroTl.paused()) {
+        const playHero = () => heroTl.play(0);
+        window.addEventListener('glow:preloader-done', playHero, { once: true });
+      }
 
       const heroEyebrow = heroScope.querySelector<HTMLElement>('[data-animate="eyebrow"]');
       if (heroEyebrow) {

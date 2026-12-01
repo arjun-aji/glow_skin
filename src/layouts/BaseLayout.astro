@@ -9,6 +9,7 @@ import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import Preloader from '../components/Preloader.astro';
 import { siteConfig } from '../data/site';
 import { clinicAssets } from '../data/assets';
 
@@ -107,6 +108,7 @@ const structuredData = {
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body>
+    <Preloader />
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <Nav currentPath={currentPath} />
     <main id="main-content">
