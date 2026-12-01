@@ -120,17 +120,17 @@ export const siteConfig: SiteConfig = {
     },
     whatsappButton: {
       label: 'WhatsApp Us',
-      href: 'https://wa.me/919876543210', // Placeholder: clinic WhatsApp URL
+      href: 'https://wa.me/917561044110',
     },
   },
 
   contact: {
-    phoneDisplay: '+91 98765 43210', // Placeholder
-    phoneHref: 'tel:+919876543210', // Placeholder
-    whatsappHref: 'https://wa.me/919876543210', // Placeholder
-    email: 'care@glowskinclinic.example', // Placeholder
-    addressLine1: '24 Wellness Avenue, Suite 2B', // Placeholder
-    addressLine2: 'Kochi, Kerala 682001', // Placeholder
+    phoneDisplay: '75610 44110',
+    phoneHref: 'tel:+917561044110',
+    whatsappHref: 'https://wa.me/917561044110',
+    email: 'newdesinganadhospital@gmail.com',
+    addressLine1: "Dr Sethu's Glow skin, 2nd floor",
+    addressLine2: 'NEW DESINGANAD SCANS',
     hours: 'Mon – Sat: 10:00 AM – 7:00 PM', // Placeholder
     appointmentNote: 'By appointment only',
   },
