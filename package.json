@@ -1,0 +1,23 @@
+{
+  "name": "glow-skin-clinic",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "latest",
+    "@fontsource/montserrat": "latest",
+    "@fontsource/playfair-display": "latest",
+    "astro": "latest",
+    "gsap": "latest"
+  },
+  "devDependencies": {
+    "typescript": "latest"
+  }
+}

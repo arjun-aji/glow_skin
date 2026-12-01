@@ -1,0 +1,340 @@
+---
+import { Image } from 'astro:assets';
+import { clinicAssets } from '../data/assets';
+import { siteConfig } from '../data/site';
+
+export interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+---
+
+<header class="site-header" data-site-header>
+  <div class="container">
+    <nav class="nav-pill neu-sm" aria-label="Primary navigation">
+      <a class="nav-logo" href="/" aria-label={`${siteConfig.clinicName} home`}>
+        <Image
+          src={clinicAssets.logoDark}
+          alt={siteConfig.clinicName}
+          width={120}
+          height={80}
+          format="webp"
+          loading="eager"
+          class="nav-logo-img"
+        />
+      </a>
+
+      <ul class="nav-links" role="list">
+        {
+          siteConfig.nav.map((item) => {
+            const isActive =
+              item.isActiveMatch !== undefined &&
+              (item.isActiveMatch === '/'
+                ? currentPath === '/'
+                : currentPath.startsWith(item.isActiveMatch));
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  class:list={['nav-link', { 'is-active': isActive }]}
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+
+      <div class="nav-actions">
+        <a href="/#book" class="btn btn--primary btn--sm nav-cta">
+          Book Appointment
+        </a>
+
+        <button
+          type="button"
+          class="nav-toggle inset-sm"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          data-nav-toggle
+        >
+          <span class="hamburger" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobile-nav-drawer" class="mobile-drawer neu" hidden data-nav-drawer>
+      <ul class="mobile-links" role="list">
+        {
+          siteConfig.nav.map((item) => {
+            const isActive =
+              item.isActiveMatch !== undefined &&
+              (item.isActiveMatch === '/'
+                ? currentPath === '/'
+                : currentPath.startsWith(item.isActiveMatch));
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  class:list={['mobile-link', { 'is-active': isActive }]}
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+      <a href="/#book" class="btn btn--primary mobile-cta">
+        Book Appointment
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding-top: 1rem;
+    padding-bottom: 0.5rem;
+    pointer-events: none;
+  }
+
+  .site-header .container {
+    pointer-events: auto;
+  }
+
+  .nav-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0.65rem 0.5rem 1.35rem;
+    border-radius: var(--radius-pill);
+    background: rgba(235, 230, 220, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition:
+      box-shadow 0.35s var(--ease-out),
+      background-color 0.35s var(--ease-out);
+  }
+
+  .site-header.is-scrolled .nav-pill {
+    background: rgba(235, 230, 220, 0.96);
+    box-shadow:
+      0 14px 32px rgba(130, 108, 78, 0.28),
+      -6px -6px 18px rgba(255, 255, 255, 0.92);
+  }
+
+  .nav-logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    border-radius: var(--radius-sm);
+    padding-block: 0.1rem;
+  }
+
+  .nav-logo-img {
+    width: auto;
+    height: 38px;
+    object-fit: contain;
+  }
+
+  .nav-links {
+    display: none;
+    align-items: center;
+    gap: clamp(1.1rem, 2.2vw, 2rem);
+  }
+
+  .nav-link {
+    position: relative;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--muted);
+    padding-block: 0.35rem;
+    transition: color 0.25s ease;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1.5px;
+    border-radius: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.28s var(--ease-out);
+  }
+
+  .nav-link:hover,
+  .nav-link.is-active {
+    color: var(--text);
+  }
+
+  .nav-link.is-active {
+    font-weight: 600;
+  }
+
+  .nav-link:hover::after,
+  .nav-link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 4.5px;
+    width: 18px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 100%;
+    height: 1.8px;
+    border-radius: 2px;
+    background-color: var(--text);
+    transition:
+      transform 0.28s var(--ease-out),
+      opacity 0.2s ease;
+  }
+
+  .nav-toggle[aria-expanded='true'] .hamburger span:nth-child(1) {
+    transform: translateY(6.3px) rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded='true'] .hamburger span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle[aria-expanded='true'] .hamburger span:nth-child(3) {
+    transform: translateY(-6.3px) rotate(-45deg);
+  }
+
+  .mobile-drawer {
+    margin-top: 0.75rem;
+    padding: 1.25rem;
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .mobile-drawer[hidden] {
+    display: none;
+  }
+
+  .mobile-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .mobile-link {
+    display: block;
+    padding: 0.65rem 0.9rem;
+    border-radius: 14px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text);
+    transition: background-color 0.2s ease;
+  }
+
+  .mobile-link.is-active,
+  .mobile-link:hover {
+    background-color: rgba(176, 141, 79, 0.12);
+    color: var(--gold-deep);
+  }
+
+  .mobile-cta {
+    width: 100%;
+  }
+
+  @media (min-width: 640px) {
+    .nav-cta {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .nav-links {
+      display: flex;
+    }
+
+    .nav-toggle,
+    .mobile-drawer {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const drawer = document.querySelector<HTMLElement>('[data-nav-drawer]');
+
+  const updateScrollState = () => {
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 18);
+  };
+
+  updateScrollState();
+  window.addEventListener('scroll', updateScrollState, { passive: true });
+
+  if (toggle && drawer) {
+    const closeDrawer = () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      drawer.hidden = true;
+    };
+
+    toggle.addEventListener('click', () => {
+      const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!isExpanded));
+      drawer.hidden = isExpanded;
+    });
+
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeDrawer);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        closeDrawer();
+        toggle.focus();
+      }
+    });
+  }
+</script>

@@ -1,0 +1,281 @@
+---
+import { Picture } from 'astro:assets';
+import { clinicAssets } from '../data/assets';
+import { siteConfig } from '../data/site';
+---
+
+<section class="hero section" id="home" data-hero-section>
+  <div class="container hero-grid">
+    <!-- Left Content Column -->
+    <div class="hero-copy">
+      <p class="eyebrow" data-animate="eyebrow">
+        <span class="eyebrow-line" aria-hidden="true"></span>
+        <span>{siteConfig.eyebrow}</span>
+      </p>
+
+      <h1 class="heading-xl hero-title" data-animate="text">
+        {siteConfig.hero.headlineStart}
+        <br />
+        <em class="text-gold">{siteConfig.hero.headlineAccent}</em>
+      </h1>
+
+      <p class="lead hero-desc" data-animate="text">
+        {siteConfig.hero.description}
+      </p>
+
+      <div class="hero-actions" data-hero-fade>
+        <a href={siteConfig.hero.primaryCta.href} class="btn btn--primary">
+          {siteConfig.hero.primaryCta.label}
+        </a>
+        <a href={siteConfig.hero.secondaryCta.href} class="btn btn--secondary">
+          {siteConfig.hero.secondaryCta.label}
+        </a>
+      </div>
+
+      <ul class="hero-chips" aria-label="Core specialities" data-hero-fade>
+        {
+          siteConfig.hero.chips.map((chip) => (
+            <li class="hero-chip inset-sm">
+              <span class="chip-dot" aria-hidden="true" />
+              <span>{chip}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- Right Visual Collage -->
+    <div class="hero-visuals">
+      <div class="hero-arch-frame neu" data-hero-visual data-hero-float>
+        <div class="hero-arch-inner">
+          <Picture
+            src={clinicAssets.heroArch}
+            formats={['avif', 'webp']}
+            fallbackFormat="webp"
+            widths={[480, 760, 1080]}
+            sizes="(max-width: 1023px) 92vw, 460px"
+            alt="Serene lounge hallway inside Dr Sethu's Glow Skin Clinic featuring glowing circular signage and cream curved sofa"
+            loading="eager"
+            fetchpriority="high"
+            class="hero-arch-img"
+          />
+        </div>
+      </div>
+
+      <!-- Small Overlapping Treatment Room Card -->
+      <div class="hero-mini-card neu-sm" data-hero-visual data-hero-float>
+        <div class="hero-mini-inner">
+          <Picture
+            src={clinicAssets.treatmentRoom}
+            formats={['avif', 'webp']}
+            fallbackFormat="webp"
+            widths={[240, 420]}
+            sizes="(max-width: 639px) 130px, 190px"
+            alt="Treatment room suite at Glow Skin Clinic"
+            loading="eager"
+            class="hero-mini-img"
+          />
+        </div>
+      </div>
+
+      <!-- Floating Info Card -->
+      <div class="hero-info-card neu-sm" data-hero-visual data-hero-float>
+        <span class="info-badge inset-sm" aria-hidden="true">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+            <circle cx="12" cy="11" r="2.2" />
+          </svg>
+        </span>
+        <div class="info-copy">
+          <p class="info-title">{siteConfig.hero.floatingCard.title}</p>
+          <p class="info-sub">{siteConfig.hero.floatingCard.subtitle}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-top: clamp(2rem, 4.5vw, 3.5rem);
+    padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2.5rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .hero-copy {
+    max-width: 530px;
+  }
+
+  .hero-title {
+    margin-bottom: 1.35rem;
+  }
+
+  .hero-desc {
+    margin-bottom: 2rem;
+    max-width: 470px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .hero-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.48rem 1rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: 0.02em;
+  }
+
+  .chip-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  /* Visual Collage */
+  .hero-visuals {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    margin-inline: auto;
+    padding-bottom: 2.5rem;
+  }
+
+  .hero-arch-frame {
+    padding: 0.85rem;
+    border-radius: 260px 260px 36px 36px;
+  }
+
+  .hero-arch-inner {
+    overflow: hidden;
+    border-radius: 248px 248px 28px 28px;
+    aspect-ratio: 4 / 4.75;
+    background: #DFD7C8;
+  }
+
+  .hero-arch-inner :global(picture),
+  .hero-arch-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+  }
+
+  /* Overlapping Small Treatment Room Card */
+  .hero-mini-card {
+    position: absolute;
+    left: -0.5rem;
+    bottom: 0.5rem;
+    width: clamp(132px, 34%, 184px);
+    padding: 0.45rem;
+    border-radius: 24px;
+    z-index: 2;
+  }
+
+  .hero-mini-inner {
+    overflow: hidden;
+    border-radius: 18px;
+    aspect-ratio: 4 / 3.1;
+  }
+
+  .hero-mini-inner :global(picture),
+  .hero-mini-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Floating Info Card */
+  .hero-info-card {
+    position: absolute;
+    right: -0.35rem;
+    bottom: 0.65rem;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 22px;
+    max-width: 248px;
+  }
+
+  .info-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    color: var(--gold-deep);
+  }
+
+  .info-title {
+    font-size: 0.76rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--text);
+  }
+
+  .info-sub {
+    font-size: 0.7rem;
+    color: var(--muted);
+    line-height: 1.3;
+    margin-top: 0.15rem;
+  }
+
+  @media (min-width: 640px) {
+    .hero-mini-card {
+      left: -1.4rem;
+      bottom: 0.4rem;
+    }
+
+    .hero-info-card {
+      right: -1rem;
+      bottom: 1rem;
+      padding: 0.85rem 1.15rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 3.5rem;
+    }
+
+    .hero-visuals {
+      margin-inline: 0;
+      justify-self: end;
+    }
+  }
+</style>

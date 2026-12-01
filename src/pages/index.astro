@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Pillars from '../components/Pillars.astro';
+import ClinicGallery from '../components/ClinicGallery.astro';
+import TreatmentGrid from '../components/TreatmentGrid.astro';
+import DoctorSection from '../components/DoctorSection.astro';
+import Steps from '../components/Steps.astro';
+import CTA from '../components/CTA.astro';
+import { siteConfig } from '../data/site';
+---
+
+<BaseLayout
+  title={`${siteConfig.clinicName} — ${siteConfig.tagline}`}
+  description={siteConfig.description}
+  currentPath="/"
+  enableAnimations={true}
+  preloadHero={true}
+>
+  <Hero />
+  <Pillars />
+  <ClinicGallery />
+  <TreatmentGrid />
+  <DoctorSection />
+  <Steps />
+  <CTA />
+</BaseLayout>

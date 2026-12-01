@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../data/site';
+---
+
+<BaseLayout
+  title={`Gallery — ${siteConfig.clinicName}`}
+  description={`Tour the reception, treatment suites, and lounge at ${siteConfig.clinicName}.`}
+  currentPath="/gallery"
+>
+  <section class="section page-stub">
+    <div class="container">
+      <div class="neu stub-card">
+        <p class="eyebrow">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          <span>Clinic Spaces</span>
+        </p>
+        <h1 class="heading-lg stub-title">
+          Our <em class="text-gold">Gallery</em>
+        </h1>
+        <p class="lead stub-copy">
+          [PLACEHOLDER] Dedicated gallery page ready for additional clinic photography and before-and-after clinical cases.
+        </p>
+        <div class="stub-actions">
+          <a href="/#gallery" class="btn btn--primary">View Clinic Spaces</a>
+          <a href="/" class="btn btn--secondary">Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .stub-card {
+    padding: clamp(2.25rem, 5vw, 4rem);
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .stub-title {
+    margin-bottom: 1rem;
+  }
+
+  .stub-copy {
+    margin-bottom: 2rem;
+  }
+
+  .stub-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+</style>

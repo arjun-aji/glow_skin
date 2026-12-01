@@ -1,0 +1,199 @@
+---
+import { Image } from 'astro:assets';
+import { clinicAssets } from '../data/assets';
+import { siteConfig } from '../data/site';
+import { treatments } from '../data/treatments';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <!-- Brand Column -->
+      <div class="footer-brand">
+        <a href="/" class="footer-logo-link" aria-label={siteConfig.clinicName}>
+          <Image
+            src={clinicAssets.logoDark}
+            alt={siteConfig.clinicName}
+            width={160}
+            height={107}
+            format="webp"
+            loading="lazy"
+            class="footer-logo"
+          />
+        </a>
+        <p class="footer-note">
+          {siteConfig.clinicName}
+        </p>
+        <p class="footer-address">
+          {siteConfig.contact.addressLine1}
+          <br />
+          {siteConfig.contact.addressLine2}
+        </p>
+      </div>
+
+      <!-- Explore Column -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Explore</h3>
+        <ul class="footer-list" role="list">
+          {
+            siteConfig.footerExplore.map((item) => (
+              <li>
+                <a href={item.href} class="footer-link">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Treatments Column -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Treatments</h3>
+        <ul class="footer-list" role="list">
+          {
+            treatments.map((item) => (
+              <li>
+                <a href={item.href} class="footer-link">
+                  {item.title}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Contact Column -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Contact</h3>
+        <ul class="footer-list" role="list">
+          <li>
+            <a href={siteConfig.contact.phoneHref} class="footer-link">
+              {siteConfig.contact.phoneDisplay}
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${siteConfig.contact.email}`} class="footer-link">
+              {siteConfig.contact.email}
+            </a>
+          </li>
+          <li class="footer-meta">{siteConfig.contact.hours}</li>
+          <li class="footer-meta">{siteConfig.contact.appointmentNote}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>{siteConfig.copyright}</p>
+      <p class="footer-tagline">{siteConfig.tagline}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid rgba(172, 150, 118, 0.35);
+    padding-top: clamp(3rem, 5vw, 4.25rem);
+    padding-bottom: 2.25rem;
+    margin-top: 1rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    padding-bottom: clamp(2.25rem, 4vw, 3rem);
+    border-bottom: 1px solid rgba(172, 150, 118, 0.25);
+  }
+
+  .footer-logo-link {
+    display: inline-block;
+    margin-bottom: 0.9rem;
+  }
+
+  .footer-logo {
+    width: 126px;
+    height: auto;
+  }
+
+  .footer-note {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--text);
+    margin-bottom: 0.35rem;
+  }
+
+  .footer-address {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .footer-heading {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 1rem;
+  }
+
+  .footer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .footer-link {
+    font-size: 0.85rem;
+    color: var(--muted);
+    transition: color 0.2s ease;
+  }
+
+  .footer-link:hover {
+    color: var(--text);
+  }
+
+  .footer-meta {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 1.5rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .footer-tagline {
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    color: var(--gold-deep);
+    font-weight: 600;
+  }
+
+  @media (min-width: 640px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-bottom {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .footer-grid {
+      grid-template-columns: 1.35fr 0.85fr 1fr 1.1fr;
+      gap: 2.5rem;
+    }
+  }
+</style>

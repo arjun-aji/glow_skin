@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../data/site';
+---
+
+<BaseLayout
+  title={`About — ${siteConfig.clinicName}`}
+  description={`About ${siteConfig.clinicName}: doctor-led dermatology, hair care, and holistic skin wellness.`}
+  currentPath="/about"
+>
+  <section class="section page-stub">
+    <div class="container">
+      <div class="neu stub-card">
+        <p class="eyebrow">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          <span>About The Clinic</span>
+        </p>
+        <h1 class="heading-lg stub-title">
+          About <em class="text-gold">{siteConfig.shortName}</em>
+        </h1>
+        <p class="lead stub-copy">
+          [PLACEHOLDER] Dedicated About page ready for clinic philosophy, certifications, and patient care standards.
+        </p>
+        <div class="stub-actions">
+          <a href="/#doctor" class="btn btn--primary">Meet Dr. Sethu</a>
+          <a href="/" class="btn btn--secondary">Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .stub-card {
+    padding: clamp(2.25rem, 5vw, 4rem);
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .stub-title {
+    margin-bottom: 1rem;
+  }
+
+  .stub-copy {
+    margin-bottom: 2rem;
+  }
+
+  .stub-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+</style>

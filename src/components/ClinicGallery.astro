@@ -1,0 +1,100 @@
+---
+import { Picture } from 'astro:assets';
+import { galleryEyebrow, galleryHeading, gallerySpaces } from '../data/gallery';
+---
+
+<section class="section" id="gallery" aria-labelledby="gallery-heading">
+  <div class="container">
+    <div class="section-header" data-animate-header>
+      <p class="eyebrow eyebrow--center" data-animate="eyebrow">
+        <span class="eyebrow-line" aria-hidden="true"></span>
+        <span>{galleryEyebrow}</span>
+        <span class="eyebrow-line" aria-hidden="true"></span>
+      </p>
+      <h2 id="gallery-heading" class="heading-lg" data-animate="text">
+        {galleryHeading}
+      </h2>
+    </div>
+
+    <div class="gallery-grid" data-animate-group>
+      {
+        gallerySpaces.map((space) => (
+          <figure class="gallery-card neu neu-reveal" data-animate-card>
+            <div class="gallery-media" data-animate-image>
+              <Picture
+                src={space.image}
+                formats={['avif', 'webp']}
+                fallbackFormat="webp"
+                widths={[420, 720]}
+                sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 360px"
+                alt={space.alt}
+                loading="lazy"
+                class="gallery-img"
+                style={space.objectPosition ? `object-position: ${space.objectPosition};` : undefined}
+              />
+              <figcaption class="gallery-pill neu-sm">{space.label}</figcaption>
+            </div>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .gallery-card {
+    margin: 0;
+    padding: 0.7rem;
+    border-radius: 34px;
+  }
+
+  .gallery-media {
+    position: relative;
+    overflow: hidden;
+    border-radius: 26px;
+    aspect-ratio: 4 / 4.25;
+    background: #DFD7C8;
+  }
+
+  .gallery-media :global(picture),
+  .gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    will-change: transform;
+  }
+
+  .gallery-pill {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    padding: 0.45rem 1.05rem;
+    border-radius: var(--radius-pill);
+    background: rgba(235, 230, 220, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text);
+    box-shadow: 0 6px 18px rgba(43, 34, 25, 0.16);
+  }
+
+  @media (min-width: 640px) {
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .gallery-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+  }
+</style>

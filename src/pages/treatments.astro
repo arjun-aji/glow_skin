@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../data/site';
+import { treatments } from '../data/treatments';
+---
+
+<BaseLayout
+  title={`Treatments — ${siteConfig.clinicName}`}
+  description={`Explore skin, hair, and laser treatments at ${siteConfig.clinicName}.`}
+  currentPath="/treatments"
+>
+  <section class="section page-stub">
+    <div class="container">
+      <div class="neu stub-card">
+        <p class="eyebrow">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          <span>Treatments</span>
+        </p>
+        <h1 class="heading-lg stub-title">
+          Clinical <em class="text-gold">Treatments</em>
+        </h1>
+        <p class="lead stub-copy">
+          [PLACEHOLDER] Detailed treatment protocols, expected downtime, and session plans can be expanded here from <code>src/data/treatments.ts</code>.
+        </p>
+
+        <ul class="stub-list" role="list">
+          {
+            treatments.map((t) => (
+              <li id={t.slug} class="stub-item inset-sm">
+                <h2 class="heading-md">{t.title}</h2>
+                <p>{t.description}</p>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="stub-actions">
+          <a href="/#book" class="btn btn--primary">Book Consultation</a>
+          <a href="/" class="btn btn--secondary">Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .stub-card {
+    padding: clamp(2.25rem, 5vw, 4rem);
+    max-width: 820px;
+    margin-inline: auto;
+  }
+
+  .stub-title {
+    margin-bottom: 1rem;
+  }
+
+  .stub-copy {
+    margin-bottom: 1.75rem;
+  }
+
+  .stub-list {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .stub-item {
+    padding: 1.25rem 1.4rem;
+    border-radius: 22px;
+    scroll-margin-top: 6.5rem;
+  }
+
+  .stub-item p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 0.35rem;
+  }
+
+  .stub-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+</style>

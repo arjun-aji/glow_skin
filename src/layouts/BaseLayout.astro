@@ -1,0 +1,124 @@
+---
+import '@fontsource/playfair-display/400.css';
+import '@fontsource/playfair-display/500.css';
+import '@fontsource/playfair-display/500-italic.css';
+import '@fontsource/playfair-display/600.css';
+import '@fontsource/playfair-display/600-italic.css';
+import '@fontsource/playfair-display/700.css';
+import '@fontsource/montserrat/400.css';
+import '@fontsource/montserrat/500.css';
+import '@fontsource/montserrat/600.css';
+import '@fontsource/montserrat/700.css';
+import '../styles/global.css';
+
+import { getImage } from 'astro:assets';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig } from '../data/site';
+import { clinicAssets } from '../data/assets';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  currentPath?: string;
+  enableAnimations?: boolean;
+  preloadHero?: boolean;
+}
+
+const {
+  title = `${siteConfig.clinicName} — ${siteConfig.tagline}`,
+  description = siteConfig.description,
+  currentPath = Astro.url.pathname,
+  enableAnimations = false,
+  preloadHero = false,
+} = Astro.props;
+
+const canonicalUrl = new URL(currentPath, siteConfig.url).toString();
+
+// Optimize OG image and optional hero preload asset
+const ogImage = await getImage({
+  src: clinicAssets.heroArch,
+  width: 1200,
+  format: 'webp',
+});
+
+const heroPreload = preloadHero
+  ? await getImage({
+      src: clinicAssets.heroArch,
+      width: 960,
+      format: 'webp',
+    })
+  : null;
+
+const ogImageUrl = new URL(ogImage.src, siteConfig.url).toString();
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': ['MedicalClinic', 'LocalBusiness'],
+  name: siteConfig.clinicName,
+  description: siteConfig.description,
+  url: siteConfig.url,
+  image: ogImageUrl,
+  telephone: siteConfig.contact.phoneDisplay,
+  email: siteConfig.contact.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: siteConfig.contact.addressLine1,
+    addressLocality: siteConfig.contact.addressLine2,
+  },
+  openingHours: siteConfig.contact.hours,
+  medicalSpecialty: ['Dermatology', 'Trichology'],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    {
+      heroPreload && (
+        <link
+          rel="preload"
+          as="image"
+          href={heroPreload.src}
+          type="image/webp"
+          fetchpriority="high"
+        />
+      )
+    }
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.clinicName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <meta name="theme-color" content="#EBE6DC" />
+
+    <!-- LocalBusiness / MedicalClinic JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <Nav currentPath={currentPath} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+    {enableAnimations && <script>import '../scripts/animations';</script>}
+  </body>
+</html>

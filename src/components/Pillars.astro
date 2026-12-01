@@ -1,0 +1,131 @@
+---
+import { pillars, pillarsEyebrow, pillarsHeading } from '../data/pillars';
+---
+
+<section class="section" id="pillars" aria-labelledby="pillars-heading">
+  <div class="container">
+    <div class="section-header" data-animate-header>
+      <p class="eyebrow eyebrow--center" data-animate="eyebrow">
+        <span class="eyebrow-line" aria-hidden="true"></span>
+        <span>{pillarsEyebrow}</span>
+        <span class="eyebrow-line" aria-hidden="true"></span>
+      </p>
+      <h2 id="pillars-heading" class="heading-lg" data-animate="text">
+        {pillarsHeading}
+      </h2>
+    </div>
+
+    <div class="pillars-grid" data-animate-group>
+      {
+        pillars.map((pillar) => (
+          <article class="pillar-card neu neu-reveal" data-animate-card>
+            <div class="pillar-icon inset" aria-hidden="true">
+              {pillar.icon === 'skin' && (
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 3c4.5 4.2 6.5 7.5 6.5 11a6.5 6.5 0 1 1-13 0c0-3.5 2-6.8 6.5-11Z" />
+                  <path d="M9.5 15.5a3 3 0 0 0 3 2.5" />
+                </svg>
+              )}
+              {pillar.icon === 'hair' && (
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7 19c1-5 3-11 5-14" />
+                  <path d="M12 19c.5-4.5 2.5-10 5-13" />
+                  <path d="M17 19c0-3.5 1-7.5 2.5-10" />
+                  <path d="M5 19h14" />
+                </svg>
+              )}
+              {pillar.icon === 'wellness' && (
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 4c2.4 2.8 3.5 5.4 3.5 8a3.5 3.5 0 0 1-7 0c0-2.6 1.1-5.2 3.5-8Z" />
+                  <path d="M4.5 13.5c2.8-.6 5.2.5 6.5 2.5" />
+                  <path d="M19.5 13.5c-2.8-.6-5.2.5-6.5 2.5" />
+                  <path d="M7 19.5h10" />
+                </svg>
+              )}
+            </div>
+            <h3 class="heading-md pillar-title">{pillar.title}</h3>
+            <p class="pillar-desc">{pillar.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .pillar-card {
+    padding: clamp(2rem, 3.5vw, 2.6rem) clamp(1.5rem, 3vw, 2.25rem);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .pillar-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-deep);
+    margin-bottom: 1.5rem;
+  }
+
+  .pillar-title {
+    margin-bottom: 0.75rem;
+  }
+
+  .pillar-desc {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.68;
+    max-width: 30ch;
+  }
+
+  @media (min-width: 640px) {
+    .pillars-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .pillars-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+  }
+</style>

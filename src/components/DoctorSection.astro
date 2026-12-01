@@ -1,0 +1,165 @@
+---
+import { Picture } from 'astro:assets';
+import { clinicAssets } from '../data/assets';
+import { siteConfig } from '../data/site';
+---
+
+<section class="section" id="doctor" aria-labelledby="doctor-heading">
+  <div class="container doctor-grid">
+    <!-- Left Arch Frame -->
+    <div class="doctor-media-wrap">
+      <div class="doctor-frame neu" data-animate-image>
+        <div class="doctor-frame-inner">
+          <Picture
+            src={clinicAssets.doctorConsult}
+            formats={['avif', 'webp']}
+            fallbackFormat="webp"
+            widths={[480, 780]}
+            sizes="(max-width: 1023px) 92vw, 480px"
+            alt="Dr. Sethu consulting with a patient at a sleek white table in front of illuminated arched shelves"
+            loading="lazy"
+            class="doctor-img"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Content Column -->
+    <div class="doctor-copy" data-animate-header>
+      <p class="eyebrow" data-animate="eyebrow">
+        <span class="eyebrow-line" aria-hidden="true"></span>
+        <span>{siteConfig.doctor.eyebrow}</span>
+      </p>
+
+      <h2 id="doctor-heading" class="heading-lg doctor-title" data-animate="text">
+        {siteConfig.doctor.headingStart}
+        <br />
+        <em class="text-gold">{siteConfig.doctor.headingAccent}</em>
+        {' '}
+        {siteConfig.doctor.headingEnd}
+      </h2>
+
+      <p class="lead doctor-bio" data-animate="text">
+        {siteConfig.doctor.bio}
+      </p>
+
+      <ul class="doctor-checklist" data-animate-group>
+        {
+          siteConfig.doctor.highlights.map((item) => (
+            <li class="check-row inset-sm inset-reveal" data-animate-card>
+              <span class="check-badge neu-sm" aria-hidden="true">
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="check-text">{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="doctor-actions">
+        <a href={siteConfig.doctor.ctaHref} class="btn btn--primary">
+          {siteConfig.doctor.ctaLabel}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .doctor-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2.25rem, 5vw, 4.25rem);
+    align-items: center;
+  }
+
+  .doctor-media-wrap {
+    width: 100%;
+    max-width: 470px;
+    margin-inline: auto;
+  }
+
+  .doctor-frame {
+    padding: 0.85rem;
+    border-radius: 220px 220px 44px 44px;
+  }
+
+  .doctor-frame-inner {
+    overflow: hidden;
+    border-radius: 208px 208px 36px 36px;
+    aspect-ratio: 4 / 4.3;
+    background: #DFD7C8;
+  }
+
+  .doctor-frame-inner :global(picture),
+  .doctor-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    will-change: transform;
+  }
+
+  .doctor-title {
+    margin-bottom: 1.2rem;
+  }
+
+  .doctor-bio {
+    margin-bottom: 1.8rem;
+    max-width: 54ch;
+  }
+
+  .doctor-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-bottom: 2rem;
+  }
+
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.72rem 1.1rem;
+    border-radius: var(--radius-pill);
+  }
+
+  .check-badge {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-deep);
+  }
+
+  .check-text {
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  @media (min-width: 1024px) {
+    .doctor-grid {
+      grid-template-columns: 0.95fr 1.05fr;
+    }
+
+    .doctor-media-wrap {
+      margin-inline: 0;
+    }
+  }
+</style>
