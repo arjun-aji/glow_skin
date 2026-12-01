@@ -6,14 +6,14 @@ import { siteConfig } from '../data/site';
 
 <section class="section cta-section" id="book" aria-labelledby="cta-heading">
   <div class="container">
-    <div class="cta-panel" data-animate-group>
+    <div class="cta-panel">
       <div class="cta-content" data-animate-header>
-        <p class="eyebrow eyebrow--dark" data-animate="eyebrow">
-          <span class="eyebrow-line" aria-hidden="true"></span>
-          <span>{siteConfig.cta.eyebrow}</span>
+        <p class="eyebrow eyebrow--dark">
+          <span class="eyebrow-line" aria-hidden="true" data-reveal="line"></span>
+          <span data-reveal="fade">{siteConfig.cta.eyebrow}</span>
         </p>
 
-        <h2 id="cta-heading" class="heading-lg cta-title" data-animate="text">
+        <h2 id="cta-heading" class="heading-lg cta-title" data-reveal="text">
           {siteConfig.cta.headingStart}
           {' '}
           <em class="text-gold-light">{siteConfig.cta.headingAccent}</em>
@@ -21,11 +21,11 @@ import { siteConfig } from '../data/site';
           {siteConfig.cta.headingEnd}
         </h2>
 
-        <p class="cta-desc" data-animate="text">
+        <p class="cta-desc" data-reveal="fade">
           {siteConfig.cta.description}
         </p>
 
-        <div class="cta-actions">
+        <div class="cta-actions" data-reveal="fade">
           <a href={siteConfig.cta.primaryButton.href} class="btn btn--primary">
             {siteConfig.cta.primaryButton.label}
           </a>
@@ -40,7 +40,7 @@ import { siteConfig } from '../data/site';
         </div>
       </div>
 
-      <div class="cta-brand" data-animate-card>
+      <div class="cta-brand" data-reveal="card">
         <div class="cta-logo-glow" aria-hidden="true"></div>
         <Image
           src={clinicAssets.logoGold}
@@ -61,6 +61,7 @@ import { siteConfig } from '../data/site';
   .cta-panel {
     position: relative;
     overflow: hidden;
+    contain: layout paint;
     display: grid;
     grid-template-columns: 1fr;
     gap: 2.5rem;
@@ -119,7 +120,6 @@ import { siteConfig } from '../data/site';
     position: relative;
     width: clamp(200px, 28vw, 290px);
     height: auto;
-    filter: brightness(1.08) contrast(1.04);
   }
 
   @media (min-width: 1024px) {

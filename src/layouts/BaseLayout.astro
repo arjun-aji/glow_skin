@@ -1,9 +1,11 @@
 ---
-import '@fontsource/playfair-display/500-italic.css';
-import '@fontsource/playfair-display/600.css';
-import '@fontsource/montserrat/400.css';
-import '@fontsource/montserrat/500.css';
-import '@fontsource/montserrat/600.css';
+import '@fontsource/playfair-display/latin-500.css';
+import '@fontsource/playfair-display/latin-500-italic.css';
+import '@fontsource/montserrat/latin-400.css';
+import '@fontsource/montserrat/latin-500.css';
+import '@fontsource/montserrat/latin-600.css';
+import playfair500Woff2 from '@fontsource/playfair-display/files/playfair-display-latin-500-normal.woff2?url';
+import montserrat400Woff2 from '@fontsource/montserrat/files/montserrat-latin-400-normal.woff2?url';
 import '../styles/global.css';
 
 import { getImage } from 'astro:assets';
@@ -66,7 +68,7 @@ const structuredData = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class:list={['no-js', { 'has-anim': enableAnimations }]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -74,6 +76,50 @@ const structuredData = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Pre-paint JS & device performance tier check (prevents FOUC & shadow flash) -->
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        root.classList.remove('no-js');
+        root.classList.add('js');
+        var nav = navigator;
+        var conn = nav.connection || nav.mozConnection || nav.webkitConnection;
+        var et = conn && conn.effectiveType ? conn.effectiveType : '';
+        var low =
+          (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency <= 4) ||
+          (typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 4) ||
+          (conn && conn.saveData === true) ||
+          et === '2g' ||
+          et === '3g' ||
+          et === 'slow-2g' ||
+          (window.innerWidth <= 640 &&
+            window.devicePixelRatio >= 2.5 &&
+            typeof nav.hardwareConcurrency === 'number' &&
+            nav.hardwareConcurrency <= 6);
+        root.classList.add(low ? 'perf-low' : 'perf-high');
+      })();
+    </script>
+
+    <noscript>
+      <style>
+        #site-preloader {
+          display: none !important;
+        }
+        [data-reveal] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        .neu-reveal::before,
+        .inset-reveal::before {
+          opacity: 1 !important;
+        }
+      </style>
+    </noscript>
+
+    <!-- Preload main font weights -->
+    <link rel="preload" as="font" type="font/woff2" href={playfair500Woff2} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={montserrat400Woff2} crossorigin />
 
     {
       heroPreloadSet && (
@@ -109,6 +155,7 @@ const structuredData = {
   </head>
   <body>
     <Preloader />
+    <div class="nav-sentinel" aria-hidden="true" data-nav-sentinel></div>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <Nav currentPath={currentPath} />
     <main id="main-content">

@@ -115,6 +115,8 @@ const { currentPath = '/' } = Astro.props;
   }
 
   .nav-pill {
+    position: relative;
+    isolation: isolate;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -124,14 +126,23 @@ const { currentPath = '/' } = Astro.props;
     background: rgba(235, 230, 220, 0.97);
     border: 1px solid rgba(172, 150, 118, 0.25);
     box-shadow: 0 2px 8px rgba(59, 49, 40, 0.08);
-    transition:
-      box-shadow 0.35s var(--ease-out),
-      background-color 0.35s var(--ease-out);
   }
 
-  .site-header.is-scrolled .nav-pill {
-    background: var(--bg);
+  /* Animate scrolled elevation via ::before opacity (never box-shadow) */
+  .nav-pill::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
     box-shadow: 0 4px 12px rgba(59, 49, 40, 0.14);
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+    transition: opacity 0.3s var(--ease-out);
+  }
+
+  .site-header.is-scrolled .nav-pill::before {
+    opacity: 1;
   }
 
   .nav-logo {
@@ -160,7 +171,7 @@ const { currentPath = '/' } = Astro.props;
     font-weight: 500;
     color: var(--muted);
     padding-block: 0.35rem;
-    transition: color 0.25s ease;
+    transition: opacity 0.22s ease;
   }
 
   .nav-link::after {
@@ -268,7 +279,6 @@ const { currentPath = '/' } = Astro.props;
     font-size: 0.95rem;
     font-weight: 500;
     color: var(--text);
-    transition: background-color 0.2s ease;
   }
 
   .mobile-link.is-active,
@@ -301,16 +311,23 @@ const { currentPath = '/' } = Astro.props;
 
 <script>
   const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const sentinel = document.querySelector<HTMLElement>('[data-nav-sentinel]');
   const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
   const drawer = document.querySelector<HTMLElement>('[data-nav-drawer]');
 
-  const updateScrollState = () => {
-    if (!header) return;
-    header.classList.toggle('is-scrolled', window.scrollY > 18);
-  };
-
-  updateScrollState();
-  window.addEventListener('scroll', updateScrollState, { passive: true });
+  // Observe top sentinel instead of attaching manual scroll listeners
+  if (header && sentinel && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) {
+          header.classList.toggle('is-scrolled', !entry.isIntersecting);
+        }
+      },
+      { threshold: 0 }
+    );
+    observer.observe(sentinel);
+  }
 
   if (toggle && drawer) {
     const closeDrawer = () => {

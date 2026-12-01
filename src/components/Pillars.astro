@@ -5,20 +5,20 @@ import { pillars, pillarsEyebrow, pillarsHeading } from '../data/pillars';
 <section class="section" id="pillars" aria-labelledby="pillars-heading">
   <div class="container">
     <div class="section-header" data-animate-header>
-      <p class="eyebrow eyebrow--center" data-animate="eyebrow">
-        <span class="eyebrow-line" aria-hidden="true"></span>
-        <span>{pillarsEyebrow}</span>
-        <span class="eyebrow-line" aria-hidden="true"></span>
+      <p class="eyebrow eyebrow--center">
+        <span class="eyebrow-line" aria-hidden="true" data-reveal="line"></span>
+        <span data-reveal="fade">{pillarsEyebrow}</span>
+        <span class="eyebrow-line" aria-hidden="true" data-reveal="line"></span>
       </p>
-      <h2 id="pillars-heading" class="heading-lg" data-animate="text">
+      <h2 id="pillars-heading" class="heading-lg" data-reveal="text">
         {pillarsHeading}
       </h2>
     </div>
 
-    <div class="pillars-grid" data-animate-group>
+    <div class="pillars-grid">
       {
         pillars.map((pillar) => (
-          <article class="pillar-card neu neu-reveal" data-animate-card>
+          <article class="pillar-card neu neu-reveal" data-reveal="card">
             <div class="pillar-icon inset" aria-hidden="true">
               {pillar.icon === 'skin' && (
                 <svg

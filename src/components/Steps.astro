@@ -2,23 +2,23 @@
 import { steps, stepsEyebrow, stepsHeading } from '../data/steps';
 ---
 
-<section class="section" id="how-it-works" aria-labelledby="steps-heading">
+<section class="section cv-steps" id="how-it-works" aria-labelledby="steps-heading">
   <div class="container">
     <div class="section-header" data-animate-header>
-      <p class="eyebrow eyebrow--center" data-animate="eyebrow">
-        <span class="eyebrow-line" aria-hidden="true"></span>
-        <span>{stepsEyebrow}</span>
-        <span class="eyebrow-line" aria-hidden="true"></span>
+      <p class="eyebrow eyebrow--center">
+        <span class="eyebrow-line" aria-hidden="true" data-reveal="line"></span>
+        <span data-reveal="fade">{stepsEyebrow}</span>
+        <span class="eyebrow-line" aria-hidden="true" data-reveal="line"></span>
       </p>
-      <h2 id="steps-heading" class="heading-lg" data-animate="text">
+      <h2 id="steps-heading" class="heading-lg" data-reveal="text">
         {stepsHeading}
       </h2>
     </div>
 
-    <ol class="steps-grid" data-animate-group>
+    <ol class="steps-grid">
       {
         steps.map((step) => (
-          <li class="step-card neu neu-reveal" data-animate-card>
+          <li class="step-card neu neu-reveal" data-reveal="card">
             <div class="step-number inset" aria-hidden="true">
               <span>{step.number}</span>
             </div>
@@ -56,7 +56,7 @@ import { steps, stepsEyebrow, stepsHeading } from '../data/steps';
     margin-bottom: 1.45rem;
     font-family: var(--font-display);
     font-size: 1.25rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--gold-deep);
   }
 

@@ -8,22 +8,22 @@ import { siteConfig } from '../data/site';
   <div class="container hero-grid">
     <!-- Left Content Column -->
     <div class="hero-copy">
-      <p class="eyebrow" data-animate="eyebrow">
-        <span class="eyebrow-line" aria-hidden="true"></span>
-        <span>{siteConfig.eyebrow}</span>
+      <p class="eyebrow">
+        <span class="eyebrow-line" aria-hidden="true" data-reveal="line"></span>
+        <span data-reveal="fade">{siteConfig.eyebrow}</span>
       </p>
 
-      <h1 class="heading-xl hero-title" data-animate="text">
+      <h1 class="heading-xl hero-title" data-reveal="text">
         {siteConfig.hero.headlineStart}
         <br />
         <em class="text-gold">{siteConfig.hero.headlineAccent}</em>
       </h1>
 
-      <p class="lead hero-desc" data-animate="text">
+      <p class="lead hero-desc" data-reveal="fade">
         {siteConfig.hero.description}
       </p>
 
-      <div class="hero-actions" data-hero-fade>
+      <div class="hero-actions" data-reveal="fade">
         <a href={siteConfig.hero.primaryCta.href} class="btn btn--primary">
           {siteConfig.hero.primaryCta.label}
         </a>
@@ -32,7 +32,7 @@ import { siteConfig } from '../data/site';
         </a>
       </div>
 
-      <ul class="hero-chips" aria-label="Core specialities" data-hero-fade>
+      <ul class="hero-chips" aria-label="Core specialities" data-reveal="fade">
         {
           siteConfig.hero.chips.map((chip) => (
             <li class="hero-chip inset-sm">
@@ -46,7 +46,7 @@ import { siteConfig } from '../data/site';
 
     <!-- Right Visual Collage -->
     <div class="hero-visuals">
-      <div class="hero-arch-frame neu" data-hero-visual data-hero-float>
+      <div class="hero-arch-frame neu" data-reveal="hero-visual" data-hero-float>
         <div class="hero-arch-inner">
           <Picture
             src={clinicAssets.heroArch}
@@ -64,7 +64,7 @@ import { siteConfig } from '../data/site';
       </div>
 
       <!-- Small Overlapping Treatment Room Card -->
-      <div class="hero-mini-card neu-sm" data-hero-visual data-hero-float>
+      <div class="hero-mini-card neu-sm" data-reveal="hero-visual" data-hero-float>
         <div class="hero-mini-inner">
           <Picture
             src={clinicAssets.treatmentRoom}
@@ -80,7 +80,7 @@ import { siteConfig } from '../data/site';
       </div>
 
       <!-- Floating Info Card -->
-      <div class="hero-info-card neu-sm" data-hero-visual data-hero-float>
+      <div class="hero-info-card neu-sm" data-reveal="hero-visual" data-hero-float>
         <span class="info-badge inset-sm" aria-hidden="true">
           <svg
             width="18"
@@ -154,6 +154,7 @@ import { siteConfig } from '../data/site';
     font-weight: 500;
     color: var(--text);
     letter-spacing: 0.02em;
+    contain: layout paint;
   }
 
   .chip-dot {
@@ -175,6 +176,7 @@ import { siteConfig } from '../data/site';
   .hero-arch-frame {
     padding: 0.85rem;
     border-radius: 260px 260px 36px 36px;
+    contain: layout style;
   }
 
   .hero-arch-inner {
@@ -182,6 +184,7 @@ import { siteConfig } from '../data/site';
     border-radius: 248px 248px 28px 28px;
     aspect-ratio: 4 / 4.75;
     background: #DFD7C8;
+    contain: layout paint;
   }
 
   .hero-arch-inner :global(picture),
@@ -201,12 +204,14 @@ import { siteConfig } from '../data/site';
     padding: 0.45rem;
     border-radius: 24px;
     z-index: 2;
+    contain: layout style;
   }
 
   .hero-mini-inner {
     overflow: hidden;
     border-radius: 18px;
     aspect-ratio: 4 / 3.1;
+    contain: layout paint;
   }
 
   .hero-mini-inner :global(picture),
@@ -228,6 +233,7 @@ import { siteConfig } from '../data/site';
     padding: 0.7rem 0.95rem;
     border-radius: 22px;
     max-width: 240px;
+    contain: layout style;
   }
 
   .info-badge {

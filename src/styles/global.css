@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Glow Skin Clinic — Design Tokens, Reset & Neumorphism Utilities
+   Glow Skin Clinic — Design Tokens, Reset & Cheap-Animation Neumorphism
    ========================================================================== */
 
 :root {
@@ -19,16 +19,24 @@
   /* Crisp, Minimal Neumorphic Shadows */
   --shadow-light: rgba(255, 255, 255, 0.45);
   --shadow-dark: rgba(164, 142, 110, 0.22);
-  --shadow-dark-deep: rgba(148, 126, 94, 0.32);
-  --shadow-flat: 0 0 0 rgba(164, 142, 110, 0), 0 0 0 rgba(255, 255, 255, 0);
+  --shadow-dist: 4px;
+  --shadow-blur: 10px;
+  --shadow-sm-dist: 3px;
+  --shadow-sm-blur: 7px;
 
-  /* Elevation Presets */
-  --neu-shadow: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light);
-  --neu-shadow-hover: 6px 6px 14px var(--shadow-dark-deep), -5px -5px 12px var(--shadow-light);
-  --neu-sm-shadow: 3px 3px 7px var(--shadow-dark), -3px -3px 7px var(--shadow-light);
-  --neu-sm-shadow-hover: 4px 4px 10px var(--shadow-dark-deep), -4px -4px 9px var(--shadow-light);
-  --inset-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
-  --inset-sm-shadow: inset 2px 2px 4px var(--shadow-dark), inset -2px -2px 4px var(--shadow-light);
+  /* Elevation Presets (single box-shadow layer pair per surface) */
+  --neu-shadow:
+    var(--shadow-dist) var(--shadow-dist) var(--shadow-blur) var(--shadow-dark),
+    calc(var(--shadow-dist) * -1) calc(var(--shadow-dist) * -1) var(--shadow-blur) var(--shadow-light);
+  --neu-sm-shadow:
+    var(--shadow-sm-dist) var(--shadow-sm-dist) var(--shadow-sm-blur) var(--shadow-dark),
+    calc(var(--shadow-sm-dist) * -1) calc(var(--shadow-sm-dist) * -1) var(--shadow-sm-blur) var(--shadow-light);
+  --inset-shadow:
+    inset 3px 3px 6px var(--shadow-dark),
+    inset -3px -3px 6px var(--shadow-light);
+  --inset-sm-shadow:
+    inset 2px 2px 4px var(--shadow-dark),
+    inset -2px -2px 4px var(--shadow-light);
 
   /* Radii */
   --radius-sm: 22px;
@@ -48,6 +56,23 @@
 
   /* Transitions */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reduced shadow footprint on low-tier devices */
+html.perf-low {
+  --shadow-dist: 2.5px;
+  --shadow-blur: 6px;
+  --shadow-sm-dist: 2px;
+  --shadow-sm-blur: 4px;
+}
+
+@media (max-width: 639px) {
+  :root {
+    --shadow-dist: 3px;
+    --shadow-blur: 7px;
+    --shadow-sm-dist: 2px;
+    --shadow-sm-blur: 5px;
+  }
 }
 
 /* ==========================================================================
@@ -73,6 +98,7 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   background-color: var(--bg);
   color: var(--text);
@@ -125,10 +151,19 @@ ol {
   list-style: none;
 }
 
-/* Accessible Focus Rings */
 :focus-visible {
   outline: 2.5px solid var(--gold-deep);
   outline-offset: 3px;
+}
+
+/* Top scroll sentinel observed via IntersectionObserver (zero scroll listeners) */
+.nav-sentinel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 18px;
+  pointer-events: none;
 }
 
 /* Skip Link */
@@ -143,7 +178,7 @@ ol {
   color: var(--cream);
   font-weight: 600;
   font-size: 0.875rem;
-  transition: top 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .skip-link:focus {
@@ -166,6 +201,22 @@ ol {
   scroll-margin-top: 6.5rem;
 }
 
+/* Offscreen layout/paint skipping for long below-the-fold sections */
+.cv-treatments {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 620px;
+}
+
+.cv-steps {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 440px;
+}
+
+.cv-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 360px;
+}
+
 .section-header {
   text-align: center;
   max-width: 620px;
@@ -175,7 +226,7 @@ ol {
 
 .heading-xl {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 500;
   font-size: clamp(2.75rem, 5.8vw, 4.35rem);
   line-height: 1.06;
   letter-spacing: -0.02em;
@@ -184,7 +235,7 @@ ol {
 
 .heading-lg {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 500;
   font-size: clamp(1.95rem, 3.6vw, 2.85rem);
   line-height: 1.15;
   letter-spacing: -0.015em;
@@ -193,7 +244,7 @@ ol {
 
 .heading-md {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 500;
   font-size: clamp(1.2rem, 1.8vw, 1.4rem);
   line-height: 1.25;
   color: var(--text);
@@ -251,7 +302,7 @@ ol {
 }
 
 /* ==========================================================================
-   Neumorphic Surface Utilities
+   Neumorphic Surface Utilities (zero box-shadow animation)
    ========================================================================== */
 
 .neu {
@@ -280,38 +331,83 @@ ol {
   border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
-/* Interactive Card Lift & Shadow Deepening */
+/*
+ * Shadow raise via ::before opacity (animating opacity only, never box-shadow).
+ * Outer-shadow cards use contain: layout style so shadows are not clipped.
+ */
 .neu-reveal {
-  transition: box-shadow 0.85s var(--ease-out);
+  position: relative;
+  isolation: isolate;
+  box-shadow: none;
+  contain: layout style;
 }
 
-.neu-reveal.neu-pending {
-  box-shadow: var(--shadow-flat);
+.neu-reveal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--neu-shadow);
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 0.65s var(--ease-out);
+}
+
+.neu-reveal.is-revealed::before {
+  opacity: 1;
 }
 
 .neu-reveal.is-interactive,
 .neu-interactive {
-  transition:
-    transform 0.35s var(--ease-out),
-    box-shadow 0.35s var(--ease-out);
+  transition: transform 0.32s var(--ease-out);
 }
 
 .neu-reveal.is-interactive:hover,
 .neu-interactive:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--neu-shadow-hover);
+  transform: translate3d(0, -5px, 0);
 }
 
+/* Inset rows keep paint containment safely and fade shadow via ::before opacity */
 .inset-reveal {
-  transition: box-shadow 0.8s var(--ease-out);
+  position: relative;
+  box-shadow: none;
+  contain: layout paint;
 }
 
-.inset-reveal.neu-pending {
-  box-shadow: var(--shadow-flat);
+.inset-reveal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--inset-sm-shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s var(--ease-out);
+}
+
+.inset-reveal.is-revealed::before {
+  opacity: 1;
+}
+
+/* Keep shadows static on low-tier devices, non-animated pages, and reduced motion */
+html.perf-low .neu-reveal::before,
+html.perf-low .inset-reveal::before,
+html:not(.has-anim) .neu-reveal::before,
+html:not(.has-anim) .inset-reveal::before,
+html.no-js .neu-reveal::before,
+html.no-js .inset-reveal::before {
+  opacity: 1;
+  transition: none;
+}
+
+html.perf-low .neu-reveal.is-interactive:hover,
+html.perf-low .neu-interactive:hover {
+  transform: translate3d(0, -3px, 0);
 }
 
 /* ==========================================================================
-   Buttons
+   Buttons (animate transform & opacity only — never box-shadow or filter)
    ========================================================================== */
 
 .btn {
@@ -329,11 +425,7 @@ ol {
   border: none;
   text-decoration: none;
   white-space: nowrap;
-  transition:
-    transform 0.28s var(--ease-out),
-    box-shadow 0.28s var(--ease-out),
-    filter 0.28s var(--ease-out),
-    background-color 0.28s var(--ease-out);
+  transition: transform 0.25s var(--ease-out), opacity 0.25s var(--ease-out);
 }
 
 .btn--primary {
@@ -343,13 +435,11 @@ ol {
 }
 
 .btn--primary:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.04);
-  box-shadow: 0 5px 12px rgba(145, 118, 72, 0.3);
+  transform: translate3d(0, -2px, 0);
 }
 
 .btn--primary:active {
-  transform: translateY(0);
+  transform: translate3d(0, 1px, 0);
   box-shadow:
     inset 2px 2px 5px rgba(102, 78, 34, 0.35),
     inset -2px -2px 5px rgba(242, 222, 178, 0.4);
@@ -363,12 +453,11 @@ ol {
 }
 
 .btn--secondary:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--neu-sm-shadow-hover);
+  transform: translate3d(0, -2px, 0);
 }
 
 .btn--secondary:active {
-  transform: translateY(0);
+  transform: translate3d(0, 1px, 0);
   box-shadow: var(--inset-shadow);
 }
 
@@ -380,13 +469,12 @@ ol {
 }
 
 .btn--dark-outline:hover {
-  transform: translateY(-2px);
-  background: rgba(201, 169, 106, 0.14);
+  transform: translate3d(0, -2px, 0);
   border-color: var(--gold-light);
 }
 
 .btn--dark-outline:active {
-  transform: translateY(0);
+  transform: translate3d(0, 1px, 0);
   box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.35);
 }
 
@@ -396,10 +484,9 @@ ol {
 }
 
 /* ==========================================================================
-   GSAP Animation Initial States & Reduced Motion Safeguards
+   Initial Reveal Hidden States (prevents FOUC; safe fallback for no-js / reduced)
    ========================================================================== */
 
-/* Text splitting helpers */
 .split-word-wrap {
   display: inline-block;
   overflow: hidden;
@@ -410,33 +497,61 @@ ol {
   display: inline-block;
 }
 
-/* Ensure everything is visible if JS fails or user prefers reduced motion */
+html.js.has-anim [data-reveal='text']:not(.is-revealed) {
+  opacity: 0;
+  transform: translate3d(0, 40px, 0);
+}
+
+html.js.has-anim [data-reveal='fade']:not(.is-revealed) {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+}
+
+html.js.has-anim [data-reveal='line']:not(.is-revealed) {
+  opacity: 0;
+  transform: scale3d(0, 1, 1);
+}
+
+html.js.has-anim [data-reveal='card']:not(.is-revealed) {
+  opacity: 0;
+  transform: translate3d(0, 46px, 0) scale3d(0.97, 0.97, 1);
+}
+
+html.js.has-anim [data-reveal='hero-visual']:not(.is-revealed) {
+  opacity: 0;
+  transform: translate3d(0, 38px, 0) scale3d(0.97, 0.97, 1);
+}
+
+/* Tier-low uses smaller 20px travel and zero scale */
+html.js.has-anim.perf-low [data-reveal='text']:not(.is-revealed),
+html.js.has-anim.perf-low [data-reveal='fade']:not(.is-revealed),
+html.js.has-anim.perf-low [data-reveal='card']:not(.is-revealed),
+html.js.has-anim.perf-low [data-reveal='hero-visual']:not(.is-revealed) {
+  transform: translate3d(0, 20px, 0);
+}
+
+html.no-js [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .neu-interactive:hover,
-  .btn:hover {
-    transform: none;
+  .neu-reveal::before,
+  .inset-reveal::before {
+    opacity: 1 !important;
+    transition: none !important;
   }
 
-  [data-animate],
-  [data-animate-card],
-  [data-animate-image],
-  [data-hero-float] {
+  .neu-reveal.is-interactive:hover,
+  .neu-interactive:hover,
+  .btn:hover {
+    transform: none !important;
+  }
+
+  [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
     transition: none !important;
-  }
-}
-
-/* ==========================================================================
-   Mobile Shadow Reduction (< 640px)
-   ========================================================================== */
-
-@media (max-width: 639px) {
-  :root {
-    --neu-shadow: 3px 3px 7px var(--shadow-dark), -3px -3px 7px var(--shadow-light);
-    --neu-shadow-hover: 4px 4px 10px var(--shadow-dark-deep), -4px -4px 9px var(--shadow-light);
-    --neu-sm-shadow: 2px 2px 5px var(--shadow-dark), -2px -2px 5px var(--shadow-light);
-    --inset-shadow: inset 2px 2px 4px var(--shadow-dark), inset -2px -2px 4px var(--shadow-light);
   }
 }

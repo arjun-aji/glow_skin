@@ -2,23 +2,23 @@
 import { treatments, treatmentsEyebrow, treatmentsHeading } from '../data/treatments';
 ---
 
-<section class="section" id="treatments" aria-labelledby="treatments-heading">
+<section class="section cv-treatments" id="treatments" aria-labelledby="treatments-heading">
   <div class="container">
     <div class="section-header" data-animate-header>
-      <p class="eyebrow eyebrow--center" data-animate="eyebrow">
-        <span class="eyebrow-line" aria-hidden="true"></span>
-        <span>{treatmentsEyebrow}</span>
-        <span class="eyebrow-line" aria-hidden="true"></span>
+      <p class="eyebrow eyebrow--center">
+        <span class="eyebrow-line" aria-hidden="true" data-reveal="line"></span>
+        <span data-reveal="fade">{treatmentsEyebrow}</span>
+        <span class="eyebrow-line" aria-hidden="true" data-reveal="line"></span>
       </p>
-      <h2 id="treatments-heading" class="heading-lg" data-animate="text">
+      <h2 id="treatments-heading" class="heading-lg" data-reveal="text">
         {treatmentsHeading}
       </h2>
     </div>
 
-    <div class="treatments-grid" data-animate-group>
+    <div class="treatments-grid">
       {
         treatments.map((item) => (
-          <a href={item.href} class="treatment-card neu neu-reveal" data-animate-card>
+          <a href={item.href} class="treatment-card neu neu-reveal" data-reveal="card">
             <div class="treatment-top">
               <span class="treatment-icon inset-sm" aria-hidden="true">
                 {item.icon === 'acne' && (
@@ -178,13 +178,10 @@ import { treatments, treatmentsEyebrow, treatmentsHeading } from '../data/treatm
     align-items: center;
     justify-content: center;
     color: var(--muted);
-    transition:
-      color 0.25s ease,
-      transform 0.3s var(--ease-out);
   }
 
   .treatment-arrow svg {
-    transition: transform 0.3s var(--ease-out);
+    transition: transform 0.28s var(--ease-out);
   }
 
   .treatment-card:hover .treatment-arrow {
@@ -192,7 +189,7 @@ import { treatments, treatmentsEyebrow, treatmentsHeading } from '../data/treatm
   }
 
   .treatment-card:hover .treatment-arrow svg {
-    transform: translateX(3px);
+    transform: translate3d(3px, 0, 0);
   }
 
   .treatment-title {

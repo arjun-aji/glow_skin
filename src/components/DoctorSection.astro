@@ -8,8 +8,8 @@ import { siteConfig } from '../data/site';
   <div class="container doctor-grid">
     <!-- Left Arch Frame -->
     <div class="doctor-media-wrap">
-      <div class="doctor-frame neu" data-animate-image>
-        <div class="doctor-frame-inner">
+      <div class="doctor-frame neu" data-reveal="card">
+        <div class="doctor-frame-inner" data-animate-image>
           <Picture
             src={clinicAssets.doctorConsult}
             formats={['avif', 'webp']}
@@ -27,12 +27,12 @@ import { siteConfig } from '../data/site';
 
     <!-- Right Content Column -->
     <div class="doctor-copy" data-animate-header>
-      <p class="eyebrow" data-animate="eyebrow">
-        <span class="eyebrow-line" aria-hidden="true"></span>
-        <span>{siteConfig.doctor.eyebrow}</span>
+      <p class="eyebrow">
+        <span class="eyebrow-line" aria-hidden="true" data-reveal="line"></span>
+        <span data-reveal="fade">{siteConfig.doctor.eyebrow}</span>
       </p>
 
-      <h2 id="doctor-heading" class="heading-lg doctor-title" data-animate="text">
+      <h2 id="doctor-heading" class="heading-lg doctor-title" data-reveal="text">
         {siteConfig.doctor.headingStart}
         <br />
         <em class="text-gold">{siteConfig.doctor.headingAccent}</em>
@@ -40,14 +40,14 @@ import { siteConfig } from '../data/site';
         {siteConfig.doctor.headingEnd}
       </h2>
 
-      <p class="lead doctor-bio" data-animate="text">
+      <p class="lead doctor-bio" data-reveal="fade">
         {siteConfig.doctor.bio}
       </p>
 
-      <ul class="doctor-checklist" data-animate-group>
+      <ul class="doctor-checklist">
         {
           siteConfig.doctor.highlights.map((item) => (
-            <li class="check-row inset-sm inset-reveal" data-animate-card>
+            <li class="check-row inset-sm inset-reveal" data-reveal="card">
               <span class="check-badge neu-sm" aria-hidden="true">
                 <svg
                   width="13"
@@ -68,7 +68,7 @@ import { siteConfig } from '../data/site';
         }
       </ul>
 
-      <div class="doctor-actions">
+      <div class="doctor-actions" data-reveal="fade">
         <a href={siteConfig.doctor.ctaHref} class="btn btn--primary">
           {siteConfig.doctor.ctaLabel}
         </a>
@@ -94,6 +94,7 @@ import { siteConfig } from '../data/site';
   .doctor-frame {
     padding: 0.85rem;
     border-radius: 220px 220px 44px 44px;
+    contain: layout style;
   }
 
   .doctor-frame-inner {
@@ -101,6 +102,7 @@ import { siteConfig } from '../data/site';
     border-radius: 208px 208px 36px 36px;
     aspect-ratio: 4 / 4.3;
     background: #DFD7C8;
+    contain: layout paint;
   }
 
   .doctor-frame-inner :global(picture),
