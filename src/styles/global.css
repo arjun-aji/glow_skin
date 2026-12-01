@@ -16,19 +16,19 @@
   --dark-deep: #2B2219;
   --cream: #F7F3EC;
 
-  /* Neumorphic Shadows */
-  --shadow-light: rgba(255, 255, 255, 0.92);
-  --shadow-dark: rgba(172, 150, 118, 0.5);
-  --shadow-dark-deep: rgba(154, 132, 100, 0.62);
-  --shadow-flat: 0 0 0 rgba(172, 150, 118, 0), 0 0 0 rgba(255, 255, 255, 0);
+  /* Crisp, Minimal Neumorphic Shadows */
+  --shadow-light: rgba(255, 255, 255, 0.45);
+  --shadow-dark: rgba(164, 142, 110, 0.22);
+  --shadow-dark-deep: rgba(148, 126, 94, 0.32);
+  --shadow-flat: 0 0 0 rgba(164, 142, 110, 0), 0 0 0 rgba(255, 255, 255, 0);
 
   /* Elevation Presets */
-  --neu-shadow: 12px 12px 28px var(--shadow-dark), -12px -12px 28px var(--shadow-light);
-  --neu-shadow-hover: 16px 16px 34px var(--shadow-dark-deep), -14px -14px 32px var(--shadow-light);
-  --neu-sm-shadow: 7px 7px 16px var(--shadow-dark), -7px -7px 16px var(--shadow-light);
-  --neu-sm-shadow-hover: 10px 10px 22px var(--shadow-dark-deep), -9px -9px 20px var(--shadow-light);
-  --inset-shadow: inset 6px 6px 13px var(--shadow-dark), inset -6px -6px 13px var(--shadow-light);
-  --inset-sm-shadow: inset 4px 4px 9px var(--shadow-dark), inset -4px -4px 9px var(--shadow-light);
+  --neu-shadow: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light);
+  --neu-shadow-hover: 6px 6px 14px var(--shadow-dark-deep), -5px -5px 12px var(--shadow-light);
+  --neu-sm-shadow: 3px 3px 7px var(--shadow-dark), -3px -3px 7px var(--shadow-light);
+  --neu-sm-shadow-hover: 4px 4px 10px var(--shadow-dark-deep), -4px -4px 9px var(--shadow-light);
+  --inset-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+  --inset-sm-shadow: inset 2px 2px 4px var(--shadow-dark), inset -2px -2px 4px var(--shadow-light);
 
   /* Radii */
   --radius-sm: 22px;
@@ -339,24 +339,20 @@ ol {
 .btn--primary {
   background: linear-gradient(135deg, #D2B47A 0%, #A98741 100%);
   color: #2B2219;
-  box-shadow:
-    6px 6px 16px rgba(145, 118, 72, 0.38),
-    -4px -4px 12px rgba(255, 255, 255, 0.72);
+  box-shadow: 0 3px 8px rgba(145, 118, 72, 0.24);
 }
 
 .btn--primary:hover {
   transform: translateY(-2px);
   filter: brightness(1.04);
-  box-shadow:
-    9px 9px 22px rgba(145, 118, 72, 0.45),
-    -5px -5px 14px rgba(255, 255, 255, 0.8);
+  box-shadow: 0 5px 12px rgba(145, 118, 72, 0.3);
 }
 
 .btn--primary:active {
   transform: translateY(0);
   box-shadow:
-    inset 4px 4px 10px rgba(102, 78, 34, 0.45),
-    inset -3px -3px 8px rgba(242, 222, 178, 0.55);
+    inset 2px 2px 5px rgba(102, 78, 34, 0.35),
+    inset -2px -2px 5px rgba(242, 222, 178, 0.4);
 }
 
 .btn--secondary {
@@ -380,7 +376,7 @@ ol {
   background: rgba(255, 255, 255, 0.04);
   color: var(--cream);
   border: 1px solid rgba(201, 169, 106, 0.55);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
 }
 
 .btn--dark-outline:hover {
@@ -391,7 +387,7 @@ ol {
 
 .btn--dark-outline:active {
   transform: translateY(0);
-  box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.45);
+  box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.35);
 }
 
 .btn--sm {
@@ -438,9 +434,9 @@ ol {
 
 @media (max-width: 639px) {
   :root {
-    --neu-shadow: 8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
-    --neu-shadow-hover: 10px 10px 22px var(--shadow-dark-deep), -10px -10px 22px var(--shadow-light);
-    --neu-sm-shadow: 5px 5px 12px var(--shadow-dark), -5px -5px 12px var(--shadow-light);
-    --inset-shadow: inset 4px 4px 9px var(--shadow-dark), inset -4px -4px 9px var(--shadow-light);
+    --neu-shadow: 3px 3px 7px var(--shadow-dark), -3px -3px 7px var(--shadow-light);
+    --neu-shadow-hover: 4px 4px 10px var(--shadow-dark-deep), -4px -4px 9px var(--shadow-light);
+    --neu-sm-shadow: 2px 2px 5px var(--shadow-dark), -2px -2px 5px var(--shadow-light);
+    --inset-shadow: inset 2px 2px 4px var(--shadow-dark), inset -2px -2px 4px var(--shadow-light);
   }
 }

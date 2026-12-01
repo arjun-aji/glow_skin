@@ -121,7 +121,9 @@ const { currentPath = '/' } = Astro.props;
     gap: 1rem;
     padding: 0.48rem 0.65rem 0.48rem 1.25rem;
     border-radius: var(--radius-pill);
-    background: rgba(235, 230, 220, 0.96);
+    background: rgba(235, 230, 220, 0.97);
+    border: 1px solid rgba(172, 150, 118, 0.25);
+    box-shadow: 0 2px 8px rgba(59, 49, 40, 0.08);
     transition:
       box-shadow 0.35s var(--ease-out),
       background-color 0.35s var(--ease-out);
@@ -129,9 +131,7 @@ const { currentPath = '/' } = Astro.props;
 
   .site-header.is-scrolled .nav-pill {
     background: var(--bg);
-    box-shadow:
-      0 14px 32px rgba(130, 108, 78, 0.28),
-      -6px -6px 18px rgba(255, 255, 255, 0.92);
+    box-shadow: 0 4px 12px rgba(59, 49, 40, 0.14);
   }
 
   .nav-logo {
