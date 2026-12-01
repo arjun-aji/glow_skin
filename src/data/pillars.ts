@@ -15,21 +15,21 @@ export const pillars: readonly PillarItem[] = [
     id: 'skin',
     title: 'Skin',
     description:
-      'Targeted dermatology for acne, pigmentation, and barrier health—built around sustainable, long-term radiance.',
+      'Medical care for acne, pigmentation, and barrier repair, focused on steady skin health.',
     icon: 'skin',
   },
   {
     id: 'hair',
     title: 'Hair',
     description:
-      'Root-cause scalp diagnostics and regenerative hair therapies designed to restore density, strength, and confidence.',
+      'Scalp diagnostics and targeted hair therapies designed to reduce shedding and restore density.',
     icon: 'hair',
   },
   {
     id: 'wellness',
     title: 'Wellness',
     description:
-      'Calm, restorative clinical rituals that align lifestyle, nutrition, and dermatological science for lasting balance.',
+      'Calm, restorative clinic visits that connect daily habits, nutrition, and dermatology.',
     icon: 'wellness',
   },
 ];

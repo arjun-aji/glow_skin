@@ -1,14 +1,9 @@
 ---
-import '@fontsource/playfair-display/400.css';
-import '@fontsource/playfair-display/500.css';
 import '@fontsource/playfair-display/500-italic.css';
 import '@fontsource/playfair-display/600.css';
-import '@fontsource/playfair-display/600-italic.css';
-import '@fontsource/playfair-display/700.css';
 import '@fontsource/montserrat/400.css';
 import '@fontsource/montserrat/500.css';
 import '@fontsource/montserrat/600.css';
-import '@fontsource/montserrat/700.css';
 import '../styles/global.css';
 
 import { getImage } from 'astro:assets';
@@ -35,19 +30,17 @@ const {
 
 const canonicalUrl = new URL(currentPath, siteConfig.url).toString();
 
-// Optimize OG image and optional hero preload asset
 const ogImage = await getImage({
   src: clinicAssets.heroArch,
   width: 1200,
   format: 'webp',
 });
 
-const heroPreload = preloadHero
-  ? await getImage({
-      src: clinicAssets.heroArch,
-      width: 960,
-      format: 'webp',
-    })
+const heroPreloadSet = preloadHero
+  ? await Promise.all([
+      getImage({ src: clinicAssets.heroArch, width: 480, format: 'avif' }),
+      getImage({ src: clinicAssets.heroArch, width: 760, format: 'avif' }),
+    ])
   : null;
 
 const ogImageUrl = new URL(ogImage.src, siteConfig.url).toString();
@@ -82,12 +75,13 @@ const structuredData = {
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     {
-      heroPreload && (
+      heroPreloadSet && (
         <link
           rel="preload"
           as="image"
-          href={heroPreload.src}
-          type="image/webp"
+          type="image/avif"
+          imagesrcset={`${heroPreloadSet[0].src} 480w, ${heroPreloadSet[1].src} 760w`}
+          imagesizes="(max-width: 1023px) 92vw, 460px"
           fetchpriority="high"
         />
       )

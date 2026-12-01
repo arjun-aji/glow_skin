@@ -24,7 +24,7 @@ export const treatments: readonly TreatmentItem[] = [
     slug: 'acne-scar-care',
     title: 'Acne & Scar Care',
     description:
-      'Medical acne control paired with microneedling, peels, and resurfacing to smooth texture and fade marks.',
+      'Medical acne control paired with microneedling, gentle peels, and scar revision.',
     icon: 'acne',
     href: '/treatments#acne-scar-care',
   },
@@ -33,7 +33,7 @@ export const treatments: readonly TreatmentItem[] = [
     slug: 'pigmentation-glow',
     title: 'Pigmentation & Glow',
     description:
-      'Precision protocols for melasma, sun spots, and uneven tone that brighten safely without sensitizing skin.',
+      'Targeted care for melasma, sun spots, and uneven tone without harsh irritation.',
     icon: 'pigmentation',
     href: '/treatments#pigmentation-glow',
   },
@@ -42,7 +42,7 @@ export const treatments: readonly TreatmentItem[] = [
     slug: 'laser-rejuvenation',
     title: 'Laser & Rejuvenation',
     description:
-      'USFDA-approved laser toning, hair reduction, and gentle skin renewal tailored to your phototype.',
+      'USFDA-approved laser toning, hair reduction, and gentle resurfacing matched to your skin tone.',
     icon: 'laser',
     href: '/treatments#laser-rejuvenation',
   },
@@ -51,7 +51,7 @@ export const treatments: readonly TreatmentItem[] = [
     slug: 'hair-fall-care',
     title: 'Hair Fall & Hair Care',
     description:
-      'Trichoscopy-guided scalp plans, PRP/GFC therapy, and nutritional support for fuller, healthier growth.',
+      'Trichoscopy scalp checks, PRP/GFC sessions, and nutritional support for thicker hair.',
     icon: 'hair',
     href: '/treatments#hair-fall-care',
   },
@@ -60,7 +60,7 @@ export const treatments: readonly TreatmentItem[] = [
     slug: 'anti-ageing-care',
     title: 'Anti-ageing Care',
     description:
-      'Subtle collagen banking, skin boosters, and lifting treatments that preserve natural expression.',
+      'Natural-looking collagen support, skin boosters, and firming care that respects your features.',
     icon: 'antiageing',
     href: '/treatments#anti-ageing-care',
   },
@@ -69,7 +69,7 @@ export const treatments: readonly TreatmentItem[] = [
     slug: 'skin-consultation',
     title: 'Skin Consultation',
     description:
-      'Comprehensive one-on-one evaluation with Dr. Sethu to decode your skin and build a clear routine.',
+      'A thorough one-on-one review with Dr. Sethu to understand your skin and simplify your routine.',
     icon: 'consultation',
     href: '/treatments#skin-consultation',
   },

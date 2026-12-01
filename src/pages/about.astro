@@ -5,7 +5,7 @@ import { siteConfig } from '../data/site';
 
 <BaseLayout
   title={`About — ${siteConfig.clinicName}`}
-  description={`About ${siteConfig.clinicName}: doctor-led dermatology, hair care, and holistic skin wellness.`}
+  description={`About ${siteConfig.clinicName}: doctor-led dermatology, hair care, and skin wellness.`}
   currentPath="/about"
 >
   <section class="section page-stub">
@@ -19,11 +19,11 @@ import { siteConfig } from '../data/site';
           About <em class="text-gold">{siteConfig.shortName}</em>
         </h1>
         <p class="lead stub-copy">
-          [PLACEHOLDER] Dedicated About page ready for clinic philosophy, certifications, and patient care standards.
+          {siteConfig.doctor.bio}
         </p>
         <div class="stub-actions">
-          <a href="/#doctor" class="btn btn--primary">Meet Dr. Sethu</a>
-          <a href="/" class="btn btn--secondary">Back to Home</a>
+          <a href="/contact" class="btn btn--primary">Book Consultation</a>
+          <a href="/#doctor" class="btn btn--secondary">Meet Dr. Sethu</a>
         </div>
       </div>
     </div>

@@ -52,10 +52,11 @@ import { siteConfig } from '../data/site';
             src={clinicAssets.heroArch}
             formats={['avif', 'webp']}
             fallbackFormat="webp"
-            widths={[480, 760, 1080]}
+            widths={[480, 760]}
             sizes="(max-width: 1023px) 92vw, 460px"
             alt="Serene lounge hallway inside Dr Sethu's Glow Skin Clinic featuring glowing circular signage and cream curved sofa"
             loading="eager"
+            decoding="sync"
             fetchpriority="high"
             class="hero-arch-img"
           />
@@ -194,9 +195,9 @@ import { siteConfig } from '../data/site';
   /* Overlapping Small Treatment Room Card */
   .hero-mini-card {
     position: absolute;
-    left: -0.5rem;
-    bottom: 0.5rem;
-    width: clamp(132px, 34%, 184px);
+    left: -0.25rem;
+    bottom: 4.8rem;
+    width: clamp(118px, 32%, 184px);
     padding: 0.45rem;
     border-radius: 24px;
     z-index: 2;
@@ -218,15 +219,15 @@ import { siteConfig } from '../data/site';
   /* Floating Info Card */
   .hero-info-card {
     position: absolute;
-    right: -0.35rem;
-    bottom: 0.65rem;
+    right: -0.25rem;
+    bottom: 0.4rem;
     z-index: 3;
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    padding: 0.75rem 1rem;
+    padding: 0.7rem 0.95rem;
     border-radius: 22px;
-    max-width: 248px;
+    max-width: 240px;
   }
 
   .info-badge {

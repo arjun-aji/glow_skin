@@ -19,7 +19,7 @@ import { siteConfig } from '../data/site';
           Visit <em class="text-gold">{siteConfig.shortName}</em>
         </h1>
         <p class="lead stub-copy">
-          [PLACEHOLDER] Connect a booking widget or contact form here. Current placeholder clinic details are loaded from <code>src/data/site.ts</code>.
+          Reach our care desk by phone, WhatsApp, or email to reserve a private consultation with Dr. Sethu.
         </p>
 
         <dl class="contact-list">
@@ -37,7 +37,7 @@ import { siteConfig } from '../data/site';
           </div>
           <div class="contact-row inset-sm">
             <dt>Hours</dt>
-            <dd>{siteConfig.contact.hours}</dd>
+            <dd>{siteConfig.contact.hours} · {siteConfig.contact.appointmentNote}</dd>
           </div>
         </dl>
 
@@ -50,7 +50,7 @@ import { siteConfig } from '../data/site';
           >
             Chat on WhatsApp
           </a>
-          <a href="/" class="btn btn--secondary">Back to Home</a>
+          <a href={siteConfig.contact.phoneHref} class="btn btn--secondary">Call Clinic</a>
         </div>
       </div>
     </div>
@@ -89,7 +89,7 @@ import { siteConfig } from '../data/site';
 
   .contact-row dt {
     font-size: 0.78rem;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--gold-deep);

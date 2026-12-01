@@ -73,15 +73,13 @@ function splitHeadingWords(el: HTMLElement): HTMLElement[] {
 }
 
 /**
- * Initializes all GSAP + ScrollTrigger animations.
- * Uses a single gsap.context() for clean teardown on navigation and
- * exits immediately if the user prefers reduced motion.
+ * Initializes all GSAP + ScrollTrigger animations inside a single gsap.context().
+ * Exits immediately when prefers-reduced-motion is enabled.
  */
 export function initAnimations(): void {
   cleanupAnimations();
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReducedMotion) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll<HTMLElement>('[data-animate-card]').forEach((card) => {
       card.classList.add('is-revealed', 'is-interactive');
     });
@@ -97,8 +95,8 @@ export function initAnimations(): void {
       const heroEyebrow = heroScope.querySelector<HTMLElement>('[data-animate="eyebrow"]');
       if (heroEyebrow) {
         const lines = heroEyebrow.querySelectorAll<HTMLElement>('.eyebrow-line');
-        heroTl.from(lines, { scaleX: 0, opacity: 0, duration: 0.65 }, 0.05);
-        heroTl.from(heroEyebrow, { y: 16, opacity: 0, duration: 0.65 }, 0.05);
+        heroTl.from(lines, { scaleX: 0, opacity: 0, duration: 0.65, clearProps: 'transform,opacity' }, 0.04);
+        heroTl.from(heroEyebrow, { y: 16, opacity: 0, duration: 0.65, clearProps: 'transform,opacity' }, 0.04);
       }
 
       const heroHeading = heroScope.querySelector<HTMLElement>('h1[data-animate="text"]');
@@ -106,22 +104,22 @@ export function initAnimations(): void {
         const words = splitHeadingWords(heroHeading);
         heroTl.from(
           words,
-          { y: 40, opacity: 0, duration: 0.9, stagger: 0.08, clearProps: 'transform' },
-          0.12
+          { y: 40, opacity: 0, duration: 0.9, stagger: 0.08, clearProps: 'transform,opacity,willChange' },
+          0.1
         );
       }
 
       const heroParagraph = heroScope.querySelector<HTMLElement>('p[data-animate="text"]');
       if (heroParagraph) {
-        heroTl.from(heroParagraph, { y: 24, opacity: 0, duration: 0.8 }, 0.38);
+        heroTl.from(heroParagraph, { y: 24, opacity: 0, duration: 0.8, clearProps: 'transform,opacity' }, 0.34);
       }
 
       const heroActions = heroScope.querySelectorAll<HTMLElement>('[data-hero-fade]');
       if (heroActions.length) {
         heroTl.from(
           heroActions,
-          { y: 20, opacity: 0, duration: 0.7, stagger: 0.1, clearProps: 'transform' },
-          0.5
+          { y: 20, opacity: 0, duration: 0.7, stagger: 0.1, clearProps: 'transform,opacity' },
+          0.46
         );
       }
 
@@ -133,34 +131,33 @@ export function initAnimations(): void {
             y: 44,
             opacity: 0,
             scale: 0.97,
-            duration: 0.95,
-            stagger: 0.16,
+            duration: 0.9,
+            stagger: 0.14,
             clearProps: 'transform,opacity',
-            onComplete: () => {
-              heroVisuals.forEach((el) => el.classList.add('is-revealed'));
-            },
           },
-          0.22
+          0.2
         );
       }
 
-      // Gentle ambient floating loop (+/- 6px) after entrance
-      const floaters = heroScope.querySelectorAll<HTMLElement>('[data-hero-float]');
-      floaters.forEach((floater, idx) => {
-        gsap.to(floater, {
-          y: idx % 2 === 0 ? -6 : 6,
-          duration: 3.4 + idx * 0.45,
-          ease: 'sine.inOut',
-          yoyo: true,
-          repeat: -1,
-          delay: 1.15 + idx * 0.2,
+      // Start ambient floating loop (+/- 6px) only after entrance completes so tweens never conflict
+      heroTl.eventCallback('onComplete', () => {
+        activeContext?.add(() => {
+          const floaters = heroScope.querySelectorAll<HTMLElement>('[data-hero-float]');
+          floaters.forEach((floater, idx) => {
+            gsap.to(floater, {
+              y: idx % 2 === 0 ? -6 : 6,
+              duration: 3.6 + idx * 0.45,
+              ease: 'sine.inOut',
+              yoyo: true,
+              repeat: -1,
+            });
+          });
         });
       });
     }
 
-    // 2. Scroll-triggered Eyebrows & Section Headings / Paragraphs (data-animate="text")
-    const scrollHeaders = document.querySelectorAll<HTMLElement>('[data-animate-header]');
-    scrollHeaders.forEach((header) => {
+    // 2. Scroll-triggered Eyebrows & Section Headings / Paragraphs
+    document.querySelectorAll<HTMLElement>('[data-animate-header]').forEach((header) => {
       if (header.closest('[data-hero-section]')) return;
 
       const tl = gsap.timeline({
@@ -176,9 +173,9 @@ export function initAnimations(): void {
       if (eyebrow) {
         const lines = eyebrow.querySelectorAll<HTMLElement>('.eyebrow-line');
         if (lines.length) {
-          tl.from(lines, { scaleX: 0, opacity: 0, duration: 0.65 }, 0);
+          tl.from(lines, { scaleX: 0, opacity: 0, duration: 0.65, clearProps: 'transform,opacity' }, 0);
         }
-        tl.from(eyebrow, { y: 16, opacity: 0, duration: 0.65 }, 0);
+        tl.from(eyebrow, { y: 16, opacity: 0, duration: 0.65, clearProps: 'transform,opacity' }, 0);
       }
 
       const headings = header.querySelectorAll<HTMLElement>(
@@ -188,8 +185,8 @@ export function initAnimations(): void {
         const words = splitHeadingWords(heading);
         tl.from(
           words,
-          { y: 40, opacity: 0, duration: 0.9, stagger: 0.08, clearProps: 'transform' },
-          0.1
+          { y: 40, opacity: 0, duration: 0.9, stagger: 0.08, clearProps: 'transform,opacity,willChange' },
+          0.08
         );
       });
 
@@ -197,13 +194,13 @@ export function initAnimations(): void {
       if (paragraphs.length) {
         tl.from(
           paragraphs,
-          { y: 24, opacity: 0, duration: 0.8, stagger: 0.1, clearProps: 'transform' },
-          0.32
+          { y: 24, opacity: 0, duration: 0.8, stagger: 0.1, clearProps: 'transform,opacity' },
+          0.3
         );
       }
     });
 
-    // Standalone [data-animate="text"] elements not inside [data-animate-header] or Hero
+    // Standalone [data-animate="text"] elements outside [data-animate-header] or Hero
     document.querySelectorAll<HTMLElement>('[data-animate="text"]').forEach((el) => {
       if (el.closest('[data-hero-section]') || el.closest('[data-animate-header]')) return;
 
@@ -216,7 +213,7 @@ export function initAnimations(): void {
           duration: 0.9,
           stagger: 0.08,
           ease: 'power3.out',
-          clearProps: 'transform',
+          clearProps: 'transform,opacity,willChange',
           scrollTrigger: {
             trigger: el,
             start: 'top 86%',
@@ -229,7 +226,7 @@ export function initAnimations(): void {
           opacity: 0,
           duration: 0.8,
           ease: 'power3.out',
-          clearProps: 'transform',
+          clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: el,
             start: 'top 88%',
@@ -239,40 +236,41 @@ export function initAnimations(): void {
       }
     });
 
-    // 3. Scroll-triggered Card & Row Groups (neumorphic shadow raises on reveal)
+    // 3. Scroll-triggered Card & Row Groups (shadow rises cleanly on GSAP timeline)
     document.querySelectorAll<HTMLElement>('[data-animate-group]').forEach((group) => {
       const cards = group.querySelectorAll<HTMLElement>('[data-animate-card]');
       if (!cards.length) return;
 
       cards.forEach((card) => card.classList.add('neu-pending'));
 
-      gsap.from(cards, {
-        y: 50,
-        opacity: 0,
-        scale: 0.97,
-        duration: 0.8,
-        stagger: 0.12,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
+      const groupTl = gsap.timeline({
         scrollTrigger: {
           trigger: group,
-          start: 'top 84%',
+          start: 'top 85%',
           once: true,
-          onEnter: () => {
-            cards.forEach((card, i) => {
-              window.setTimeout(() => {
-                card.classList.remove('neu-pending');
-                card.classList.add('is-revealed');
-              }, i * 120);
-            });
+        },
+      });
+
+      cards.forEach((card, index) => {
+        groupTl.from(
+          card,
+          {
+            y: 50,
+            opacity: 0,
+            scale: 0.97,
+            duration: 0.8,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            onStart: () => {
+              card.classList.remove('neu-pending');
+              card.classList.add('is-revealed');
+            },
+            onComplete: () => {
+              card.classList.add('is-interactive');
+            },
           },
-        },
-        onComplete: () => {
-          cards.forEach((card) => {
-            card.classList.remove('neu-pending');
-            card.classList.add('is-revealed', 'is-interactive');
-          });
-        },
+          index * 0.12
+        );
       });
     });
 
@@ -289,11 +287,18 @@ export function initAnimations(): void {
             trigger: imgWrap,
             start: 'top bottom',
             end: 'center center',
-            scrub: 0.6,
+            scrub: 0.5,
           },
         }
       );
     });
+  });
+
+  // Recalculate trigger offsets after custom webfonts finish rendering
+  document.fonts?.ready.then(() => {
+    if (activeContext) {
+      ScrollTrigger.refresh();
+    }
   });
 }
 
@@ -305,7 +310,6 @@ export function cleanupAnimations(): void {
   ScrollTrigger.getAll().forEach((st) => st.kill());
 }
 
-// Auto-initialize and clean up cleanly across standard loads and Astro navigation
 if (typeof document !== 'undefined') {
   const boot = () => initAnimations();
   if (document.readyState === 'loading') {

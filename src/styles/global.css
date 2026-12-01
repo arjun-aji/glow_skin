@@ -412,7 +412,6 @@ ol {
 
 .split-word {
   display: inline-block;
-  will-change: transform, opacity;
 }
 
 /* Ensure everything is visible if JS fails or user prefers reduced motion */

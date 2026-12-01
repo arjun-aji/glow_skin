@@ -29,6 +29,7 @@ import { galleryEyebrow, galleryHeading, gallerySpaces } from '../data/gallery';
                 sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 360px"
                 alt={space.alt}
                 loading="lazy"
+                decoding="async"
                 class="gallery-img"
                 style={space.objectPosition ? `object-position: ${space.objectPosition};` : undefined}
               />
@@ -67,7 +68,6 @@ import { galleryEyebrow, galleryHeading, gallerySpaces } from '../data/gallery';
     width: 100%;
     height: 100%;
     object-fit: cover;
-    will-change: transform;
   }
 
   .gallery-pill {
@@ -76,9 +76,7 @@ import { galleryEyebrow, galleryHeading, gallerySpaces } from '../data/gallery';
     bottom: 1rem;
     padding: 0.45rem 1.05rem;
     border-radius: var(--radius-pill);
-    background: rgba(235, 230, 220, 0.92);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(235, 230, 220, 0.95);
     font-size: 0.78rem;
     font-weight: 600;
     color: var(--text);

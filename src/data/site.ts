@@ -1,6 +1,6 @@
 /**
- * Central site configuration and placeholder clinic details.
- * Replace placeholder values (marked with [PLACEHOLDER]) before production launch.
+ * Central site configuration and clinic details.
+ * Fields marked with "// Placeholder" contain sample values — replace before launch.
  */
 
 export interface NavItem {
@@ -67,18 +67,18 @@ export const siteConfig: SiteConfig = {
   shortName: 'Glow Skin',
   tagline: 'Skin | Hair | Wellness',
   description:
-    "Clinical dermatology, trichology, and holistic skin wellness at Dr Sethu's Glow Skin Clinic. Evidence-based treatments in a calm, welcoming sanctuary.",
-  url: 'https://glowskinclinic.example', // [PLACEHOLDER] Production domain
+    "Doctor-led dermatology, hair care, and skin wellness at Dr Sethu's Glow Skin Clinic. Calm, private consultations tailored to your skin.",
+  url: 'https://glowskinclinic.example', // Placeholder: production domain
   eyebrow: "Dr Sethu's Glow Skin Clinic",
 
   hero: {
     headlineStart: 'Find Your',
     headlineAccent: 'Glow.',
     description:
-      'Thoughtful, doctor-led skin, hair, and wellness care in a calm sanctuary—combining clinical precision with a restorative experience.',
+      'Doctor-led dermatology, hair care, and skin wellness in a quiet, unhurried setting designed around real results.',
     primaryCta: {
       label: 'Book Consultation',
-      href: '/#book',
+      href: '/contact',
     },
     secondaryCta: {
       label: 'Explore Treatments',
@@ -86,8 +86,8 @@ export const siteConfig: SiteConfig = {
     },
     chips: ['Skin', 'Hair', 'Wellness'],
     floatingCard: {
-      title: '[PLACEHOLDER] Consultation Hours',
-      subtitle: 'Mon – Sat · 10:00 AM – 7:00 PM',
+      title: 'Clinic Hours', // Placeholder
+      subtitle: 'Mon – Sat · 10 AM – 7 PM', // Placeholder
     },
   },
 
@@ -96,14 +96,15 @@ export const siteConfig: SiteConfig = {
     headingStart: 'Dr. Sethu and the',
     headingAccent: 'Glow',
     headingEnd: 'team',
-    bio: '[PLACEHOLDER] Led by Dr. Sethu (MBBS, MD Dermatology), our clinic takes an unhurried, diagnostic-first approach—listening closely to your concerns before crafting a gentle, evidence-backed plan.',
+    // Placeholder bio — replace with Dr. Sethu's exact credentials and story
+    bio: 'Led by Dr. Sethu (MBBS, MD Dermatology), every visit starts with listening carefully and examining your skin properly before recommending a simple, steady plan.',
     highlights: [
-      '[PLACEHOLDER] Board-certified dermatologist & trichology specialist',
-      '[PLACEHOLDER] Evidence-based protocols tailored to your skin biology',
-      '[PLACEHOLDER] Private, unhurried one-on-one consultations',
+      'Board-certified dermatologist & trichologist', // Placeholder
+      'Clear plans tailored to Indian skin & climate', // Placeholder
+      'Private, unhurried one-on-one consultations',
     ],
     ctaLabel: 'Book with Dr. Sethu',
-    ctaHref: '/#book',
+    ctaHref: '/contact',
   },
 
   cta: {
@@ -112,25 +113,25 @@ export const siteConfig: SiteConfig = {
     headingAccent: 'find',
     headingEnd: 'your glow?',
     description:
-      '[PLACEHOLDER] Schedule a one-on-one skin or hair consultation with Dr. Sethu, or message our front desk directly for available slots.',
+      'Schedule a consultation with Dr. Sethu or message our front desk on WhatsApp to check available appointment times.',
     primaryButton: {
       label: 'Book Appointment',
       href: '/contact',
     },
     whatsappButton: {
       label: 'WhatsApp Us',
-      href: 'https://wa.me/910000000000', // [PLACEHOLDER] Clinic WhatsApp number
+      href: 'https://wa.me/919876543210', // Placeholder: clinic WhatsApp URL
     },
   },
 
   contact: {
-    phoneDisplay: '+91 98765 43210', // [PLACEHOLDER]
-    phoneHref: 'tel:+919876543210', // [PLACEHOLDER]
-    whatsappHref: 'https://wa.me/919876543210', // [PLACEHOLDER]
-    email: 'care@glowskinclinic.example', // [PLACEHOLDER]
-    addressLine1: '[PLACEHOLDER] 24 Wellness Avenue, Suite 2B',
-    addressLine2: '[PLACEHOLDER] Kochi, Kerala 682001',
-    hours: '[PLACEHOLDER] Mon – Sat: 10:00 AM – 7:00 PM',
+    phoneDisplay: '+91 98765 43210', // Placeholder
+    phoneHref: 'tel:+919876543210', // Placeholder
+    whatsappHref: 'https://wa.me/919876543210', // Placeholder
+    email: 'care@glowskinclinic.example', // Placeholder
+    addressLine1: '24 Wellness Avenue, Suite 2B', // Placeholder
+    addressLine2: 'Kochi, Kerala 682001', // Placeholder
+    hours: 'Mon – Sat: 10:00 AM – 7:00 PM', // Placeholder
     appointmentNote: 'By appointment only',
   },
 

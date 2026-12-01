@@ -12,18 +12,18 @@ export const steps: readonly StepItem[] = [
     number: '01',
     title: 'Book Online',
     description:
-      'Choose a convenient consultation slot online or reach our care desk via WhatsApp in under a minute.',
+      'Pick a consultation slot or message our care desk on WhatsApp in under a minute.',
   },
   {
     number: '02',
     title: 'Consult',
     description:
-      'Meet Dr. Sethu in a calm, private setting for an in-depth skin or hair evaluation and honest guidance.',
+      'Meet Dr. Sethu in a quiet, private room for a full skin or scalp evaluation.',
   },
   {
     number: '03',
     title: 'Glow',
     description:
-      'Follow a personalized, stepped care plan combining in-clinic treatments and simple daily rituals.',
+      'Follow a practical, step-by-step plan built around in-clinic care and simple daily habits.',
   },
 ];
